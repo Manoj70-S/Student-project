@@ -1,0 +1,114 @@
+{% extends "students/base.html" %}
+
+{% block title %}{{ student.name }}{% endblock %}
+
+{% block content %}
+
+<div class="d-flex align-items-center gap-2 mb-4">
+    <a href="{% url 'student_list' %}" class="btn btn-outline-secondary btn-sm">
+        <i class="bi bi-arrow-left"></i> Back to List
+    </a>
+    <h4 class="mb-0">Student Profile</h4>
+    <div class="ms-auto d-flex gap-2">
+        <a href="{% url 'student_edit' student.pk %}" class="btn btn-sm btn-primary">
+            <i class="bi bi-pencil"></i> Edit
+        </a>
+        <a href="{% url 'student_delete' student.pk %}" class="btn btn-sm btn-outline-danger">
+            <i class="bi bi-trash"></i> Delete
+        </a>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- Left: identity card -->
+    <div class="col-md-4">
+        <div class="card text-center p-4">
+            {% if student.photo %}
+                <img src="{{ student.photo.url }}" alt="{{ student.name }}"
+                     class="rounded-circle mx-auto mb-3" style="width:100px;height:100px;object-fit:cover;">
+            {% else %}
+                <div class="rounded-circle bg-secondary d-flex align-items-center justify-content-center mx-auto mb-3"
+                     style="width:100px;height:100px;">
+                    <i class="bi bi-person-fill text-white fs-1"></i>
+                </div>
+            {% endif %}
+            <h5 class="mb-1">{{ student.name }}</h5>
+            <code class="text-muted">{{ student.roll_number }}</code>
+            <div class="mt-2">
+                {% if student.status == "active" %}
+                    <span class="badge bg-success">Active</span>
+                {% elif student.status == "graduated" %}
+                    <span class="badge bg-primary">Graduated</span>
+                {% elif student.status == "inactive" %}
+                    <span class="badge bg-secondary">Inactive</span>
+                {% else %}
+                    <span class="badge bg-danger">Suspended</span>
+                {% endif %}
+            </div>
+            {% if student.age %}
+            <div class="text-muted small mt-2">Age: {{ student.age }}</div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Right: details -->
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">Academic Details</div>
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-4">Course</dt>
+                    <dd class="col-sm-8">{{ student.course_name }}</dd>
+
+                    {% if student.course %}
+                    <dt class="col-sm-4">Department</dt>
+                    <dd class="col-sm-8">{{ student.course.department.name }}</dd>
+                    {% endif %}
+
+                    <dt class="col-sm-4">Year of Study</dt>
+                    <dd class="col-sm-8">Year {{ student.year_of_study }}</dd>
+
+                    <dt class="col-sm-4">GPA</dt>
+                    <dd class="col-sm-8">
+                        {% if student.gpa %}
+                            <span class="fw-bold {% if student.gpa >= 9 %}text-success{% elif student.gpa >= 7 %}text-primary{% else %}text-warning{% endif %}">
+                                {{ student.gpa }}
+                            </span>
+                        {% else %}—{% endif %}
+                    </dd>
+
+                    <dt class="col-sm-4">Enrolled</dt>
+                    <dd class="col-sm-8">{{ student.enrolled }}</dd>
+                </dl>
+            </div>
+        </div>
+
+        <div class="card mt-3">
+            <div class="card-header">Personal Details</div>
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-4">Email</dt>
+                    <dd class="col-sm-8">{{ student.email }}</dd>
+
+                    <dt class="col-sm-4">Phone</dt>
+                    <dd class="col-sm-8">{{ student.phone|default:"—" }}</dd>
+
+                    <dt class="col-sm-4">Gender</dt>
+                    <dd class="col-sm-8">{{ student.get_gender_display|default:"—" }}</dd>
+
+                    <dt class="col-sm-4">Date of Birth</dt>
+                    <dd class="col-sm-8">{{ student.date_of_birth|default:"—" }}</dd>
+
+                    <dt class="col-sm-4">Address</dt>
+                    <dd class="col-sm-8">
+                        {% if student.address %}{{ student.address }}, {% endif %}
+                        {% if student.city %}{{ student.city }}, {% endif %}
+                        {{ student.state|default:"—" }}
+                    </dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

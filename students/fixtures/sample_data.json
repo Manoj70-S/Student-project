@@ -1,0 +1,388 @@
+[
+  {
+    "model": "students.department",
+    "pk": 1,
+    "fields": {
+      "name": "Computer Science",
+      "code": "CS",
+      "description": "Covers algorithms, software engineering, AI, and systems programming.",
+      "head_of_dept": "Dr. Arjun Mehta",
+      "created_at": "2020-06-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "students.department",
+    "pk": 2,
+    "fields": {
+      "name": "Electronics & Communication",
+      "code": "EC",
+      "description": "Covers analog/digital circuits, communication systems, and embedded design.",
+      "head_of_dept": "Dr. Priya Nair",
+      "created_at": "2020-06-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "students.department",
+    "pk": 3,
+    "fields": {
+      "name": "Mechanical Engineering",
+      "code": "ME",
+      "description": "Covers thermodynamics, fluid mechanics, manufacturing, and CAD/CAM.",
+      "head_of_dept": "Dr. Ravi Shankar",
+      "created_at": "2020-06-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "students.department",
+    "pk": 4,
+    "fields": {
+      "name": "Data Science & AI",
+      "code": "DS",
+      "description": "Covers machine learning, statistics, big data, and neural networks.",
+      "head_of_dept": "Dr. Sneha Kulkarni",
+      "created_at": "2021-06-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "students.course",
+    "pk": 1,
+    "fields": {
+      "department": 1,
+      "name": "B.Tech Computer Science",
+      "code": "BTCS",
+      "duration_years": 4,
+      "max_seats": 60,
+      "is_active": true,
+      "created_at": "2020-07-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "students.course",
+    "pk": 2,
+    "fields": {
+      "department": 1,
+      "name": "M.Tech Software Engineering",
+      "code": "MTSE",
+      "duration_years": 2,
+      "max_seats": 30,
+      "is_active": true,
+      "created_at": "2020-07-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "students.course",
+    "pk": 3,
+    "fields": {
+      "department": 2,
+      "name": "B.Tech Electronics & Communication",
+      "code": "BTEC",
+      "duration_years": 4,
+      "max_seats": 60,
+      "is_active": true,
+      "created_at": "2020-07-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "students.course",
+    "pk": 4,
+    "fields": {
+      "department": 3,
+      "name": "B.Tech Mechanical Engineering",
+      "code": "BTME",
+      "duration_years": 4,
+      "max_seats": 60,
+      "is_active": true,
+      "created_at": "2020-07-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "students.course",
+    "pk": 5,
+    "fields": {
+      "department": 4,
+      "name": "M.Sc Data Science",
+      "code": "MSDS",
+      "duration_years": 2,
+      "max_seats": 40,
+      "is_active": true,
+      "created_at": "2021-07-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "students.course",
+    "pk": 6,
+    "fields": {
+      "department": 4,
+      "name": "B.Tech Artificial Intelligence",
+      "code": "BTAI",
+      "duration_years": 4,
+      "max_seats": 45,
+      "is_active": true,
+      "created_at": "2022-07-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "students.student",
+    "pk": 1,
+    "fields": {
+      "name": "Ravi Kumar",
+      "email": "ravi.kumar@student.edu",
+      "phone": "9876543210",
+      "gender": "M",
+      "date_of_birth": "2002-04-15",
+      "photo": "",
+      "roll_number": "CS2022001",
+      "course": 1,
+      "year_of_study": 3,
+      "gpa": "8.75",
+      "status": "active",
+      "enrolled": "2022-08-01",
+      "updated_at": "2026-03-28T00:00:00Z",
+      "address": "12, MG Road",
+      "city": "Bangalore",
+      "state": "Karnataka"
+    }
+  },
+  {
+    "model": "students.student",
+    "pk": 2,
+    "fields": {
+      "name": "Priya Sharma",
+      "email": "priya.sharma@student.edu",
+      "phone": "9845001234",
+      "gender": "F",
+      "date_of_birth": "2001-11-22",
+      "photo": "",
+      "roll_number": "CS2021002",
+      "course": 1,
+      "year_of_study": 4,
+      "gpa": "9.20",
+      "status": "active",
+      "enrolled": "2021-08-01",
+      "updated_at": "2026-03-28T00:00:00Z",
+      "address": "45, Nehru Street",
+      "city": "Chennai",
+      "state": "Tamil Nadu"
+    }
+  },
+  {
+    "model": "students.student",
+    "pk": 3,
+    "fields": {
+      "name": "Arjun Patel",
+      "email": "arjun.patel@student.edu",
+      "phone": "9712345678",
+      "gender": "M",
+      "date_of_birth": "2000-06-10",
+      "photo": "",
+      "roll_number": "SE2022001",
+      "course": 2,
+      "year_of_study": 2,
+      "gpa": "7.90",
+      "status": "active",
+      "enrolled": "2022-08-01",
+      "updated_at": "2026-03-28T00:00:00Z",
+      "address": "78, Ring Road",
+      "city": "Ahmedabad",
+      "state": "Gujarat"
+    }
+  },
+  {
+    "model": "students.student",
+    "pk": 4,
+    "fields": {
+      "name": "Sneha Reddy",
+      "email": "sneha.reddy@student.edu",
+      "phone": "9900112233",
+      "gender": "F",
+      "date_of_birth": "2003-01-05",
+      "photo": "",
+      "roll_number": "EC2023001",
+      "course": 3,
+      "year_of_study": 2,
+      "gpa": "8.10",
+      "status": "active",
+      "enrolled": "2023-08-01",
+      "updated_at": "2026-03-28T00:00:00Z",
+      "address": "22, Banjara Hills",
+      "city": "Hyderabad",
+      "state": "Telangana"
+    }
+  },
+  {
+    "model": "students.student",
+    "pk": 5,
+    "fields": {
+      "name": "Vikram Singh",
+      "email": "vikram.singh@student.edu",
+      "phone": "9823456789",
+      "gender": "M",
+      "date_of_birth": "2001-09-18",
+      "photo": "",
+      "roll_number": "ME2021001",
+      "course": 4,
+      "year_of_study": 4,
+      "gpa": "7.50",
+      "status": "active",
+      "enrolled": "2021-08-01",
+      "updated_at": "2026-03-28T00:00:00Z",
+      "address": "5, Civil Lines",
+      "city": "Jaipur",
+      "state": "Rajasthan"
+    }
+  },
+  {
+    "model": "students.student",
+    "pk": 6,
+    "fields": {
+      "name": "Ananya Iyer",
+      "email": "ananya.iyer@student.edu",
+      "phone": "9654321098",
+      "gender": "F",
+      "date_of_birth": "1999-03-30",
+      "photo": "",
+      "roll_number": "DS2022001",
+      "course": 5,
+      "year_of_study": 2,
+      "gpa": "9.50",
+      "status": "graduated",
+      "enrolled": "2022-08-01",
+      "updated_at": "2026-03-28T00:00:00Z",
+      "address": "101, Anna Nagar",
+      "city": "Coimbatore",
+      "state": "Tamil Nadu"
+    }
+  },
+  {
+    "model": "students.student",
+    "pk": 7,
+    "fields": {
+      "name": "Rahul Verma",
+      "email": "rahul.verma@student.edu",
+      "phone": "9011223344",
+      "gender": "M",
+      "date_of_birth": "2003-07-21",
+      "photo": "",
+      "roll_number": "AI2023001",
+      "course": 6,
+      "year_of_study": 1,
+      "gpa": "8.00",
+      "status": "active",
+      "enrolled": "2023-08-01",
+      "updated_at": "2026-03-28T00:00:00Z",
+      "address": "33, Sector 15",
+      "city": "Noida",
+      "state": "Uttar Pradesh"
+    }
+  },
+  {
+    "model": "students.student",
+    "pk": 8,
+    "fields": {
+      "name": "Meena Krishnan",
+      "email": "meena.krishnan@student.edu",
+      "phone": "9765432109",
+      "gender": "F",
+      "date_of_birth": "2002-12-12",
+      "photo": "",
+      "roll_number": "CS2022002",
+      "course": 1,
+      "year_of_study": 3,
+      "gpa": "6.80",
+      "status": "inactive",
+      "enrolled": "2022-08-01",
+      "updated_at": "2026-03-28T00:00:00Z",
+      "address": "9, Lake View Road",
+      "city": "Kochi",
+      "state": "Kerala"
+    }
+  },
+  {
+    "model": "students.student",
+    "pk": 9,
+    "fields": {
+      "name": "Siddharth Nair",
+      "email": "siddharth.nair@student.edu",
+      "phone": "9334455667",
+      "gender": "M",
+      "date_of_birth": "2000-08-08",
+      "photo": "",
+      "roll_number": "EC2020001",
+      "course": 3,
+      "year_of_study": 4,
+      "gpa": "8.40",
+      "status": "active",
+      "enrolled": "2020-08-01",
+      "updated_at": "2026-03-28T00:00:00Z",
+      "address": "55, Gandhi Nagar",
+      "city": "Pune",
+      "state": "Maharashtra"
+    }
+  },
+  {
+    "model": "students.student",
+    "pk": 10,
+    "fields": {
+      "name": "Divya Menon",
+      "email": "divya.menon@student.edu",
+      "phone": "9556677889",
+      "gender": "F",
+      "date_of_birth": "2001-02-14",
+      "photo": "",
+      "roll_number": "AI2022001",
+      "course": 6,
+      "year_of_study": 3,
+      "gpa": "9.10",
+      "status": "active",
+      "enrolled": "2022-08-01",
+      "updated_at": "2026-03-28T00:00:00Z",
+      "address": "18, Jubilee Hills",
+      "city": "Hyderabad",
+      "state": "Telangana"
+    }
+  },
+  {
+    "model": "students.student",
+    "pk": 11,
+    "fields": {
+      "name": "Karthik Rajan",
+      "email": "karthik.rajan@student.edu",
+      "phone": "9443322110",
+      "gender": "M",
+      "date_of_birth": "2000-05-25",
+      "photo": "",
+      "roll_number": "ME2020001",
+      "course": 4,
+      "year_of_study": 4,
+      "gpa": "7.20",
+      "status": "graduated",
+      "enrolled": "2020-08-01",
+      "updated_at": "2026-03-28T00:00:00Z",
+      "address": "77, Trichy Road",
+      "city": "Madurai",
+      "state": "Tamil Nadu"
+    }
+  },
+  {
+    "model": "students.student",
+    "pk": 12,
+    "fields": {
+      "name": "Pooja Desai",
+      "email": "pooja.desai@student.edu",
+      "phone": "9988776655",
+      "gender": "F",
+      "date_of_birth": "2002-10-03",
+      "photo": "",
+      "roll_number": "DS2023001",
+      "course": 5,
+      "year_of_study": 1,
+      "gpa": "8.60",
+      "status": "active",
+      "enrolled": "2023-08-01",
+      "updated_at": "2026-03-28T00:00:00Z",
+      "address": "3, Residency Road",
+      "city": "Mumbai",
+      "state": "Maharashtra"
+    }
+  }
+]

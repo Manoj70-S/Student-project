@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-7">
+
+        <nav aria-label="breadcrumb" class="mb-3">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{{ url_for('student_list') }}">Students</a></li>
+                <li class="breadcrumb-item active">{{ title }}</li>
+            </ol>
+        </nav>
+
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    {% if action == 'Edit' %}
+                        <i class="bi bi-pencil-square me-2"></i>Edit Student
+                    {% else %}
+                        <i class="bi bi-person-plus me-2"></i>Add New Student
+                    {% endif %}
+                </h5>
+            </div>
+            <div class="card-body">
+
+                <!--
+                    Flask form POST
+                    .NET Equivalent: <form asp-action="Create" method="post">
+                -->
+                <form method="POST">
+
+                    <!-- Name -->
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">
+                            Full Name <span class="text-danger">*</span>
+                        </label>
+                        <input type="text" name="name" class="form-control {{ 'is-invalid' if errors.get('name') }}"
+                               placeholder="Enter full name"
+                               value="{{ form.get('name', student['name'] if student else '') }}">
+                        {% if errors.get('name') %}
+                        <div class="invalid-feedback">
+                            <i class="bi bi-exclamation-circle"></i> {{ errors['name'] }}
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Email -->
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">
+                            Email Address <span class="text-danger">*</span>
+                        </label>
+                        <input type="email" name="email" class="form-control {{ 'is-invalid' if errors.get('email') }}"
+                               placeholder="student@email.com"
+                               value="{{ form.get('email', student['email'] if student else '') }}">
+                        {% if errors.get('email') %}
+                        <div class="invalid-feedback">
+                            <i class="bi bi-exclamation-circle"></i> {{ errors['email'] }}
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Phone -->
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Phone <span class="text-muted small">(Optional)</span></label>
+                        <input type="text" name="phone" class="form-control {{ 'is-invalid' if errors.get('phone') }}"
+                               placeholder="10-digit mobile number"
+                               value="{{ form.get('phone', student['phone'] if student else '') }}">
+                        {% if errors.get('phone') %}
+                        <div class="invalid-feedback">{{ errors['phone'] }}</div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Course -->
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Course Enrolled</label>
+                        <select name="course_id" class="form-select">
+                            <option value="">— Select a course —</option>
+                            {% for c in courses %}
+                            {% set selected_id = form.get('course_id') or (student['course_id']|string if student and student['course_id'] else '') %}
+                            <option value="{{ c['id'] }}" {{ 'selected' if selected_id == c['id']|string }}>
+                                {{ c['code'] }} — {{ c['name'] }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <!-- Status -->
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Status</label>
+                        <select name="status" class="form-select">
+                            {% set cur_status = form.get('status') or (student['status'] if student else 'active') %}
+                            <option value="active"    {{ 'selected' if cur_status == 'active'    }}>Active</option>
+                            <option value="inactive"  {{ 'selected' if cur_status == 'inactive'  }}>Inactive</option>
+                            <option value="graduated" {{ 'selected' if cur_status == 'graduated' }}>Graduated</option>
+                        </select>
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="d-flex gap-2 mt-4">
+                        <button type="submit" class="btn btn-brand">
+                            {% if action == 'Edit' %}
+                                <i class="bi bi-save"></i> Update Student
+                            {% else %}
+                                <i class="bi bi-check-circle"></i> Save Student
+                            {% endif %}
+                        </button>
+                        {% if action == 'Edit' and student %}
+                            <a href="{{ url_for('student_detail', student_id=student['id']) }}"
+                               class="btn btn-outline-secondary">Cancel</a>
+                        {% else %}
+                            <a href="{{ url_for('student_list') }}"
+                               class="btn btn-outline-secondary">Cancel</a>
+                        {% endif %}
+                    </div>
+
+                </form>
+            </div>
+        </div>
+
+        <div class="card mt-3 border-0 bg-light">
+            <div class="card-body small text-muted">
+                <i class="bi bi-info-circle"></i>
+                Fields marked <span class="text-danger">*</span> are required.
+                Email must be unique. Phone accepts digits only (10–11 digits).
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

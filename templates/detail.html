@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+{% block title %}{{ student['name'] }}{% endblock %}
+
+{% block content %}
+
+<nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{{ url_for('student_list') }}">Students</a></li>
+        <li class="breadcrumb-item active">{{ student['name'] }}</li>
+    </ol>
+</nav>
+
+{% set badge = {'active':'success','inactive':'secondary','graduated':'primary'} %}
+
+<div class="row">
+
+    <!-- LEFT — Avatar / Profile Card -->
+    <div class="col-md-4 mb-4">
+        <div class="card text-center">
+            <div class="card-body py-4">
+
+                <!-- Initials Avatar -->
+                <div class="rounded-circle d-inline-flex align-items-center
+                            justify-content-center fw-bold text-white fs-2 mb-3"
+                     style="width:90px;height:90px;
+                            background:linear-gradient(135deg,#0d1b2a,#1b998b);">
+                    {{ student['name'][:2]|upper }}
+                </div>
+
+                <h4 class="mb-1">{{ student['name'] }}</h4>
+                <span class="badge bg-{{ badge.get(student['status'], 'secondary') }} fs-6 mb-3">
+                    {{ student['status']|capitalize }}
+                </span>
+                <p class="text-muted text-code small mb-1">{{ student['email'] }}</p>
+                {% if student['phone'] %}
+                <p class="text-muted small">📞 {{ student['phone'] }}</p>
+                {% endif %}
+            </div>
+
+            <div class="card-footer d-flex gap-2 justify-content-center">
+                <a href="{{ url_for('edit_student', student_id=student['id']) }}"
+                   class="btn btn-warning btn-sm">
+                    <i class="bi bi-pencil"></i> Edit
+                </a>
+                <a href="{{ url_for('delete_student', student_id=student['id']) }}"
+                   class="btn btn-danger btn-sm"
+                   onclick="return confirm('Permanently delete {{ student['name'] }}?')">
+                    <i class="bi bi-trash"></i> Delete
+                </a>
+                <a href="{{ url_for('student_list') }}"
+                   class="btn btn-outline-secondary btn-sm">
+                    <i class="bi bi-arrow-left"></i> Back
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- RIGHT — Details Table -->
+    <div class="col-md-8 mb-4">
+        <div class="card h-100">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-info-circle me-2"></i>Student Details</h5>
+            </div>
+            <div class="card-body">
+                <table class="table table-borderless">
+                    <tbody>
+                        <tr>
+                            <td class="fw-semibold text-muted" width="150">
+                                <i class="bi bi-person me-1"></i>Full Name
+                            </td>
+                            <td>{{ student['name'] }}</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-semibold text-muted">
+                                <i class="bi bi-envelope me-1"></i>Email
+                            </td>
+                            <td class="text-code">{{ student['email'] }}</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-semibold text-muted">
+                                <i class="bi bi-phone me-1"></i>Phone
+                            </td>
+                            <td>{{ student['phone'] if student['phone'] else 'Not provided' }}</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-semibold text-muted">
+                                <i class="bi bi-book me-1"></i>Course
+                            </td>
+                            <td>
+                                {% if student['course_name'] %}
+                                    <span class="badge bg-light text-dark border me-1">
+                                        {{ student['course_code'] }}
+                                    </span>
+                                    {{ student['course_name'] }}
+                                {% else %}
+                                    <span class="text-muted">Not assigned</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="fw-semibold text-muted">
+                                <i class="bi bi-circle me-1"></i>Status
+                            </td>
+                            <td>
+                                <span class="badge bg-{{ badge.get(student['status'], 'secondary') }}">
+                                    {{ student['status']|capitalize }}
+                                </span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="fw-semibold text-muted">
+                                <i class="bi bi-calendar me-1"></i>Enrolled
+                            </td>
+                            <td>{{ student['enrolled'] }}</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-semibold text-muted">
+                                <i class="bi bi-clock-history me-1"></i>Last Updated
+                            </td>
+                            <td class="text-muted small">{{ student['updated_at'] }}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Course Info Panel -->
+{% if student['course_name'] %}
+<div class="card">
+    <div class="card-header">
+        <h5 class="mb-0"><i class="bi bi-mortarboard me-2"></i>Course Details</h5>
+    </div>
+    <div class="card-body">
+        <div class="row align-items-center">
+            <div class="col-md-2 text-center">
+                <span class="badge p-3 fs-5"
+                      style="background:#0d1b2a;color:#1b998b;">
+                    {{ student['course_code'] }}
+                </span>
+            </div>
+            <div class="col-md-10">
+                <h5 class="mb-1">{{ student['course_name'] }}</h5>
+                <p class="text-muted mb-0">
+                    {{ student['course_description'] if student['course_description'] else 'No description available.' }}
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+{% endblock %}

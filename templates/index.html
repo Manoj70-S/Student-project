@@ -1,0 +1,162 @@
+{% extends "base.html" %}
+{% block title %}All Students{% endblock %}
+
+{% block content %}
+
+<!-- STATS CARDS -->
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card stat-border-teal p-3">
+            <div class="text-muted small fw-semibold text-uppercase">Total Students</div>
+            <div class="fs-2 fw-bold">{{ stats.total }}</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-border-green p-3">
+            <div class="text-muted small fw-semibold text-uppercase">Active</div>
+            <div class="fs-2 fw-bold text-success">{{ stats.active }}</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-border-blue p-3">
+            <div class="text-muted small fw-semibold text-uppercase">Graduated</div>
+            <div class="fs-2 fw-bold text-primary">{{ stats.graduated }}</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card p-3" style="border-left:4px solid #6f42c1;">
+            <div class="text-muted small fw-semibold text-uppercase">Courses</div>
+            <div class="fs-2 fw-bold text-purple" style="color:#6f42c1;">{{ stats.courses }}</div>
+        </div>
+    </div>
+</div>
+
+<!-- SEARCH & FILTER -->
+<div class="card mb-4">
+    <div class="card-body">
+        <form method="GET" action="{{ url_for('student_list') }}" class="row g-2 align-items-end">
+            <div class="col-md-5">
+                <label class="form-label small fw-semibold text-muted">SEARCH</label>
+                <input type="text" name="search" class="form-control"
+                       placeholder="Name, email or course..."
+                       value="{{ search }}">
+            </div>
+            <div class="col-md-2">
+                <label class="form-label small fw-semibold text-muted">STATUS</label>
+                <select name="status" class="form-select">
+                    <option value="">All Status</option>
+                    <option value="active"    {{ 'selected' if status_filter == 'active' }}>Active</option>
+                    <option value="inactive"  {{ 'selected' if status_filter == 'inactive' }}>Inactive</option>
+                    <option value="graduated" {{ 'selected' if status_filter == 'graduated' }}>Graduated</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label small fw-semibold text-muted">COURSE</label>
+                <select name="course" class="form-select">
+                    <option value="">All Courses</option>
+                    {% for c in courses %}
+                    <option value="{{ c['id'] }}" {{ 'selected' if course_filter == c['id']|string }}>
+                        {{ c['code'] }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-3 d-flex gap-2">
+                <button type="submit" class="btn btn-brand w-100">
+                    <i class="bi bi-search"></i> Search
+                </button>
+                <a href="{{ url_for('student_list') }}" class="btn btn-outline-secondary">✕</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- STUDENT TABLE -->
+<div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">
+            <i class="bi bi-table me-2"></i>Student List
+            <span class="badge bg-secondary ms-2">{{ result_count }} found</span>
+        </h5>
+        <a href="{{ url_for('add_student') }}" class="btn btn-success btn-sm">
+            <i class="bi bi-person-plus"></i> Add New
+        </a>
+    </div>
+
+    <div class="card-body p-0">
+        {% if students %}
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Course</th>
+                        <th>Status</th>
+                        <th>Enrolled</th>
+                        <th class="text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for s in students %}
+                    {% set badge = {'active':'success','inactive':'secondary','graduated':'primary'} %}
+                    <tr>
+                        <td class="text-muted">{{ loop.index }}</td>
+                        <td>
+                            <a href="{{ url_for('student_detail', student_id=s['id']) }}"
+                               class="fw-semibold text-decoration-none">
+                               {{ s['name'] }}
+                            </a>
+                        </td>
+                        <td class="text-code text-muted">{{ s['email'] }}</td>
+                        <td>
+                            {% if s['course_name'] %}
+                                <span class="badge bg-light text-dark border me-1">
+                                    {{ s['course_code'] }}
+                                </span>{{ s['course_name'] }}
+                            {% else %}
+                                <span class="text-muted">—</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <span class="badge bg-{{ badge.get(s['status'], 'secondary') }}">
+                                {{ s['status']|capitalize }}
+                            </span>
+                        </td>
+                        <td class="text-muted small">{{ s['enrolled'] }}</td>
+                        <td class="text-center">
+                            <a href="{{ url_for('student_detail', student_id=s['id']) }}"
+                               class="btn btn-sm btn-outline-info" title="View">
+                               <i class="bi bi-eye"></i></a>
+                            <a href="{{ url_for('edit_student', student_id=s['id']) }}"
+                               class="btn btn-sm btn-outline-warning" title="Edit">
+                               <i class="bi bi-pencil"></i></a>
+                            <a href="{{ url_for('delete_student', student_id=s['id']) }}"
+                               class="btn btn-sm btn-outline-danger" title="Delete"
+                               onclick="return confirm('Delete {{ s['name'] }}? This cannot be undone.')">
+                               <i class="bi bi-trash"></i></a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="text-center py-5 text-muted">
+            <div class="fs-1">🔍</div>
+            <h5 class="mt-2">
+                {{ 'No students match your search' if (search or status_filter) else 'No students yet' }}
+            </h5>
+            <p class="small">
+                {% if search or status_filter %}
+                    <a href="{{ url_for('student_list') }}">Clear filters</a> or
+                {% endif %}
+                <a href="{{ url_for('add_student') }}">Add a new student</a>
+            </p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+{% endblock %}

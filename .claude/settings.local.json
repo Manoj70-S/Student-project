@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(venv/Scripts/python manage.py makemigrations students)",
+      "Bash(venv/Scripts/python manage.py migrate)",
+      "Bash(venv/Scripts/python manage.py loaddata students/fixtures/sample_data.json)",
+      "Bash(venv/Scripts/python manage.py check)"
+    ]
+  }
+}

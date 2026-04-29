@@ -1,0 +1,31 @@
+# Full Stack Demo — Flask + Django Edition
+# Install with: pip install -r requirements.txt
+
+# Web frameworks
+Flask==3.1.2                # Web framework          (.NET Equiv: ASP.NET Core / Minimal APIs)
+Django==6.0.3               # Full-stack framework   (.NET Equiv: ASP.NET Core MVC)
+djangorestframework==3.17.1 # REST API framework     (.NET Equiv: ASP.NET Core Web API)
+
+# Flask dependencies
+Werkzeug==3.1.7             # WSGI utilities         (.NET Equiv: Kestrel middleware)
+blinker==1.9.0              # Signal/event system    (.NET Equiv: MediatR)
+click==8.3.1                # CLI toolkit            (.NET Equiv: System.CommandLine)
+itsdangerous==2.2.0         # Secure data signing    (.NET Equiv: DataProtection API)
+
+# Template engine
+Jinja2==3.1.6               # Template engine        (.NET Equiv: Razor)
+MarkupSafe==3.0.3           # Safe HTML strings      (.NET Equiv: HtmlString)
+
+# Django dependencies
+asgiref==3.11.1             # ASGI support           (.NET Equiv: ASP.NET Core async middleware)
+sqlparse==0.5.5             # SQL formatting         (.NET Equiv: EF Core migrations)
+tzdata==2025.3              # Timezone data          (.NET Equiv: TimeZoneInfo)
+
+# Utilities
+python-decouple==3.8        # Config via .env        (.NET Equiv: IConfiguration / appsettings.json)
+pillow==12.1.1              # Image processing       (.NET Equiv: ImageSharp / SkiaSharp)
+colorama==0.4.6             # Terminal colors        (.NET Equiv: Spectre.Console)
+
+# Built into Python — no install needed:
+# sqlite3    database driver  (.NET Equiv: SQL Server / EF Core)
+# unittest   test runner      (.NET Equiv: xUnit / NUnit)
